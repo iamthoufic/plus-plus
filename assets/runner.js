@@ -1,4 +1,4 @@
-/* Cppstep: runs one C++ program in a background worker, so a loop that never ends
+/* Plus Plus: runs one C++ program in a background worker, so a loop that never ends
    can't freeze the page. Uses JSCPP (assets/vendor/jscpp.js), a C/C++ interpreter
    written in JavaScript. The page sends { id, code, input } and gets back
    { id, out, chunks, exit, error }: out is everything the program printed, chunks interleaves it

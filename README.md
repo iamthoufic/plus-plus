@@ -1,4 +1,4 @@
-# Cppstep
+# Plus Plus
 
 A W3Schools-style revision site for my C++ programming practice code. Every lesson has short sections with definitions, live examples, my own code, a quiz and exercises that check your output. C++ runs in the browser with [JSCPP](https://github.com/felixhao28/JSCPP), so there is nothing to install and no server to compile on.
 

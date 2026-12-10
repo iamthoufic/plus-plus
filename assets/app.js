@@ -1,11 +1,11 @@
-/* Cppstep: router, lesson pages, live code cells, quizzes and progress.
+/* Plus Plus: router, lesson pages, live code cells, quizzes and progress.
    C++ runs in the browser: JSCPP interprets each program inside a background worker (runner.js). */
 (() => {
 'use strict';
 
 const SITE = {
-  name: 'Cppstep',
-  v: 1,
+  name: 'Plus Plus',
+  v: 2,
 };
 
 /* ---------- helpers ---------- */
@@ -23,7 +23,7 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)');
 const PRACTICE = /try-it-out|practice|exercise|quiz/i;
 
 /* ---------- saved progress ---------- */
-const KEY = 'cppstep-v1';
+const KEY = 'plusplus-v1';
 const S = (() => {
   const base = { done: {}, quiz: {}, task: {}, theme: 'auto', pg: '', pgIn: '' };
   try { return Object.assign(base, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return base; }
@@ -420,7 +420,7 @@ const HERO_CODE = String.raw`// Edit me, then press Run.
 using namespace std;
 
 int main() {
-    string site = "Cppstep";
+    string site = "Plus Plus";
     int lessons = 5;
     float pi = 3.1415161718;
 
@@ -441,7 +441,7 @@ function homePage() {
   const doneN = L.filter(l => S.done[l.slug]).length;
   return `<section class="band hero"><div class="wrap">
   <div class="herorow">
-    <h1>Cpp<em>step</em></h1>
+    <h1>Plus<em>Plus</em></h1>
     <div>
       <p class="lede">${L.length} lessons built from the code I wrote while learning C++. Read the idea, run the example, change it, break it, then check yourself. Your C++ programs run right here in the browser, one step at a time.</p>
       <div class="acts"><a class="btn" href="#/lesson/${next.slug}">${doneN ? 'Continue with' : 'Start with'} ${esc(next.title)}</a><a class="btn ghost" href="#/revise">Revise everything</a></div>
@@ -459,7 +459,7 @@ function homePage() {
 <footer class="site-foot"><div class="wrap">
   <div class="foot">
     <div class="fbrand">
-      <a class="logo" href="#/"><img src="assets/logo-128.png?v=2" alt="" width="34" height="34"><span>${esc(SITE.name)}</span></a>
+      <a class="logo" href="#/"><img src="assets/logo-128.png?v=3" alt="" width="34" height="34"><span>${esc(SITE.name)}</span></a>
       <p>Notes and code from my C++ programming practice, turned into lessons you can run, change and test yourself on.</p>
     </div>
     <nav class="fcol" aria-label="Learn"><h4>Learn</h4><a href="#/lesson/${L[0].slug}">Lessons</a><a href="#/playground">Playground</a><a href="#/revise">Revise</a></nav>
@@ -471,8 +471,8 @@ function homePage() {
 }
 function playgroundPage(query) {
   let code = S.pg || HERO_CODE, input = S.pgIn || '', label = 'main.cpp';
-  const handoff = sessionStorage.getItem('cppstep-open');
-  if (handoff) { try { const h = JSON.parse(handoff); code = h.code; input = h.input || ''; label = h.label || label; } catch (e) { /* ignore */ } sessionStorage.removeItem('cppstep-open'); }
+  const handoff = sessionStorage.getItem('plusplus-open');
+  if (handoff) { try { const h = JSON.parse(handoff); code = h.code; input = h.input || ''; label = h.label || label; } catch (e) { /* ignore */ } sessionStorage.removeItem('plusplus-open'); }
   const params = new URLSearchParams(query), c = params.get('c');
   if (c) { try { code = decode(c); input = params.get('i') ? decode(params.get('i')) : ''; label = 'shared code'; } catch (e) { /* bad link */ } }
   S.pg = code; S.pgIn = input; save();
@@ -620,7 +620,7 @@ document.addEventListener('click', e => {
       case 'pg': {
         const meta = CELLS.get(c.dataset.cell);
         const box = $('.stdin', c);
-        sessionStorage.setItem('cppstep-open', JSON.stringify({ code: $('.ed textarea', c).value, input: box ? $('textarea', box).value : '', label: meta.label }));
+        sessionStorage.setItem('plusplus-open', JSON.stringify({ code: $('.ed textarea', c).value, input: box ? $('textarea', box).value : '', label: meta.label }));
         location.hash = '#/playground';
         break;
       }
